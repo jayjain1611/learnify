@@ -1,6 +1,6 @@
-# Learnify Website
+# Learnify Website Preview
 
-Static website preview for Learnify, a personalised online tutoring brand.
+A responsive multi-page website for Learnify, a personalised online tutoring brand.
 
 ## Pages
 - Home: `index.html`
@@ -10,10 +10,20 @@ Static website preview for Learnify, a personalised online tutoring brand.
 - Contact: `contact.html`
 - Privacy notice: `privacy.html`
 
-## Enable GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. Wait for the deployment URL to appear.
+## Design
+- Responsive, mobile-friendly layout
+- Learnify navy / teal / mint brand palette
+- Subject dropdown navigation and mobile menu
+- Subject and grade discovery sections
+- Three-step tutoring journey
+- Parent enquiry form preview and FAQ accordion
 
-This is a testing preview, not a final production site. The enquiry form is not connected to an inbox or CRM. Replace it with a secure form endpoint before accepting real enquiries. Review the privacy notice and all business claims before public launch.
+## Important before launch
+- The enquiry form is a front-end preview only. It does not send or store submissions. Connect a secure form provider or CRM and test it before collecting enquiries.
+- Replace or verify all imagery, contact information, programme availability and tutor details.
+- Add genuine testimonials and verified tutor credentials only after obtaining permission and evidence.
+- Review the privacy notice and applicable child-data requirements for each market.
+- GitHub Pages is being used as a temporary preview. Choose suitable production hosting before commercial launch.
+
+## GitHub Pages preview
+In repository Settings → Pages, select Deploy from a branch, choose `main` and `/(root)`, then save.
