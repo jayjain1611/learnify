@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">Two children learning together</title><desc id="desc">A cheerful flat illustration of two children using a laptop, with books, a sun, a paper airplane and pencils.</desc>
+<defs><linearGradient id="mint" x2="1" y2="1"><stop stop-color="#d2f9e7"/><stop offset="1" stop-color="#b9efd8"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#f9fcff"/><stop offset="1" stop-color="#e9f3f7"/></linearGradient></defs>
+<path d="M75 265C80 95 255 32 455 52c171-51 408 5 470 160 56 140-45 352-225 380-170 26-240-28-390-13C120 597 30 453 75 265Z" fill="url(#mint)"/>
+<g fill="#f6bd24"><circle cx="725" cy="83" r="31"/><path d="M725 24v-17m0 152v-17m-59-59h-17m152 0h-17m-101-42-12-12m108 108-12-12m0-84 12-12m-108 108 12-12" stroke="#f6bd24" stroke-width="10" stroke-linecap="round"/></g>
+<path d="M790 175c70-65 100 10 145-28" fill="none" stroke="#21856a" stroke-width="4" stroke-dasharray="8 11" stroke-linecap="round"/><path d="m895 106 83 13-65 52-8-28-10-37Zm10 37 55-24-47 39" fill="#168764" stroke="#075b48" stroke-width="4" stroke-linejoin="round"/>
+<!-- left child -->
+<path d="M170 590V430c0-87 55-135 143-135 81 0 143 47 143 135v160Z" fill="#4b9c7d"/>
+<path d="M204 248c-25-51 7-116 78-139 73-24 155 7 167 75 13 71-21 141-89 159-61 16-123-13-156-95Z" fill="#f5bd91" stroke="#633d31" stroke-width="7"/>
+<path d="M198 224c-18-74 30-135 111-145 73-9 123 18 127 69 5 53-34 69-89 77l-91 10c-21-1-43-3-58-11Z" fill="#54372f"/>
+<path d="M184 237c-41-43-68-14-58 26 8 35 36 86 72 91 27 4 48-19 46-42" fill="#f5bd91"/>
+<ellipse cx="289" cy="279" rx="7" ry="9" fill="#382820"/><ellipse cx="360" cy="278" rx="7" ry="9" fill="#382820"/><path d="M306 331q29 23 58 0" fill="none" stroke="#9a4c3e" stroke-width="6" stroke-linecap="round"/>
+<!-- right child -->
+<path d="M625 590V430c0-85 57-133 145-133 87 0 145 48 145 133v160Z" fill="#f5b936"/>
+<path d="M665 247c-8-68 36-128 105-139 75-12 137 27 142 99 6 78-35 142-108 153-74 10-131-39-139-113Z" fill="#f5c39b" stroke="#633d31" stroke-width="7"/>
+<path d="M656 232c-9-72 33-126 111-139 82-13 137 21 143 73 7 58-28 78-86 83l-111 4c-30-2-48-7-57-21Z" fill="#4b342d"/>
+<g fill="none" stroke="#27695a" stroke-width="5"><circle cx="724" cy="284" r="13"/><circle cx="799" cy="284" r="13"/></g><g fill="#34271f"><circle cx="724" cy="284" r="5"/><circle cx="799" cy="284" r="5"/></g><path d="M735 341q28 20 56 0" fill="none" stroke="#a34d42" stroke-width="6" stroke-linecap="round"/>
+<!-- laptop -->
+<rect x="370" y="360" width="365" height="245" rx="20" fill="#536979"/><rect x="385" y="375" width="335" height="213" rx="10" fill="url(#screen)"/><path d="M344 608h417l-23 18H366Z" fill="#aabac1"/><g fill="none" stroke="#259b76" stroke-width="9"><path d="M520 440h70v74h-70zM520 458h70m-70 18h70m-70 18h70"/></g>
+<!-- books -->
+<g stroke-linejoin="round"><path d="M65 495 264 475q14-1 15 13l-1 22-198 24q-15 1-16-13Z" fill="#f5c53f" stroke="#dca52c" stroke-width="4"/><path d="m68 539 211-19q13-1 14 13l2 22-210 25q-14 1-16-13Z" fill="#55b9df" stroke="#3294bd" stroke-width="4"/><path d="m76 586 208-22q14-1 15 13l2 20-210 25q-14 1-16-13Z" fill="#f08079" stroke="#d96861" stroke-width="4"/></g>
+<!-- pencil cup -->
+<rect x="882" y="452" width="74" height="130" rx="19" fill="#9cc7f0"/><path d="m899 492 48-53 13 12-48 53-18 9Z" fill="#f58b44" stroke="#d96b35" stroke-width="4"/><path d="m899 492 13 12-18 9Z" fill="#f1d2a4"/><path d="m947 439 9-10 13 12-9 10Z" fill="#e85d57"/>
+</svg>
