@@ -7,13 +7,13 @@
 <!-- left child -->
 <path d="M170 590V430c0-87 55-135 143-135 81 0 143 47 143 135v160Z" fill="#4b9c7d"/>
 <path d="M204 248c-25-51 7-116 78-139 73-24 155 7 167 75 13 71-21 141-89 159-61 16-123-13-156-95Z" fill="#f5bd91" stroke="#633d31" stroke-width="7"/>
-<path d="M198 224c-18-74 30-135 111-145 73-9 123 18 127 69 5 53-34 69-89 77l-91 10c-21-1-43-3-58-11Z" fill="#54372f"/>
+<path d="M198 224c-18-74 30-135 111-145 73-9 123 18 127 69 5 53-34 69-89 77l-91 10c-21-1-43-3-58-11Z" fill="#54372f"/><path d="M225 130q-4-34 25-45l-4 39q23-43 66-48l-19 35q40-38 82-22l-27 26q34-11 61 8-25 34-72 37l-84 8q-25-2-42-18Z" fill="#54372f"/>
 <path d="M184 237c-41-43-68-14-58 26 8 35 36 86 72 91 27 4 48-19 46-42" fill="#f5bd91"/>
 <ellipse cx="289" cy="279" rx="7" ry="9" fill="#382820"/><ellipse cx="360" cy="278" rx="7" ry="9" fill="#382820"/><path d="M306 331q29 23 58 0" fill="none" stroke="#9a4c3e" stroke-width="6" stroke-linecap="round"/>
 <!-- right child -->
 <path d="M625 590V430c0-85 57-133 145-133 87 0 145 48 145 133v160Z" fill="#f5b936"/>
 <path d="M665 247c-8-68 36-128 105-139 75-12 137 27 142 99 6 78-35 142-108 153-74 10-131-39-139-113Z" fill="#f5c39b" stroke="#633d31" stroke-width="7"/>
-<path d="M656 232c-9-72 33-126 111-139 82-13 137 21 143 73 7 58-28 78-86 83l-111 4c-30-2-48-7-57-21Z" fill="#4b342d"/>
+<path d="M656 232c-9-72 33-126 111-139 82-13 137 21 143 73 7 58-28 78-86 83l-111 4c-30-2-48-7-57-21Z" fill="#4b342d"/><path d="M665 236c-28 36-42 79-25 123 11 29 35 44 62 53l-9-74-18-102Zm216-5c32 34 47 80 31 124-10 28-31 47-61 58l6-77 24-105Z" fill="#4b342d"/><path d="M805 126q35 12 56 45" fill="none" stroke="#654338" stroke-width="9" stroke-linecap="round"/><rect x="817" y="174" width="39" height="17" rx="8" fill="#f7c52d" transform="rotate(-43 836 182)"/>
 <g fill="none" stroke="#27695a" stroke-width="5"><circle cx="724" cy="284" r="13"/><circle cx="799" cy="284" r="13"/></g><g fill="#34271f"><circle cx="724" cy="284" r="5"/><circle cx="799" cy="284" r="5"/></g><path d="M735 341q28 20 56 0" fill="none" stroke="#a34d42" stroke-width="6" stroke-linecap="round"/>
 <!-- laptop -->
 <rect x="370" y="360" width="365" height="245" rx="20" fill="#536979"/><rect x="385" y="375" width="335" height="213" rx="10" fill="url(#screen)"/><path d="M344 608h417l-23 18H366Z" fill="#aabac1"/><g fill="none" stroke="#259b76" stroke-width="9"><path d="M520 440h70v74h-70zM520 458h70m-70 18h70m-70 18h70"/></g>
