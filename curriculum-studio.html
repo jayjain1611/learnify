@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4fbf7">
+  <title>Curriculum Studio | Learnify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="curriculum-studio.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script defer src="curriculum-api.js"></script>
+  <script defer src="curriculum-studio.js"></script>
+</head>
+<body class="cs-page">
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-book">▤</span>Learnify<span class="brand-spark">✦</span></a>
+  <nav class="main-nav"><a href="index.html">Website</a><a class="active" href="curriculum-studio.html">Curriculum Studio</a></nav>
+</div></header>
+<main class="cs-shell">
+  <section class="cs-heading">
+    <div><div class="eyebrow">LEARNIFY / ADMIN WORKSPACE</div><h1>Curriculum Studio</h1><p>Build, organise and publish learning content for every grade.</p></div>
+    <span class="cs-status" id="connectionStatus">Checking connection…</span>
+  </section>
+
+  <section class="cs-auth-card" id="authPanel">
+    <div class="cs-auth-copy"><span class="cs-icon">🔐</span><h2>Admin sign in</h2><p>Sign in with an authorised Learnify administrator account to manage curriculum content.</p></div>
+    <form id="loginForm" class="cs-form-grid">
+      <label>Email address<input type="email" id="loginEmail" autocomplete="username" required></label>
+      <label>Password<input type="password" id="loginPassword" autocomplete="current-password" required></label>
+      <button class="btn btn-primary" type="submit">Sign in →</button>
+      <p class="cs-feedback" id="loginFeedback" role="status"></p>
+    </form>
+  </section>
+
+  <section id="studioPanel" class="cs-hidden">
+    <div class="cs-toolbar">
+      <div><strong id="adminIdentity">Signed in</strong><small>Administrator workspace</small></div>
+      <button class="cs-button cs-button-light" id="signOutBtn" type="button">Sign out</button>
+    </div>
+
+    <div class="cs-stats" id="studioStats">
+      <article><span>Curricula</span><strong id="statCurricula">0</strong></article>
+      <article><span>Units</span><strong id="statUnits">0</strong></article>
+      <article><span>Lessons</span><strong id="statLessons">0</strong></article>
+      <article><span>Documents</span><strong id="statDocuments">0</strong></article>
+    </div>
+
+    <div class="cs-layout">
+      <aside class="cs-sidebar">
+        <div class="cs-section-title"><div><h2>Curricula</h2><p>Your programmes</p></div><button id="refreshBtn" class="cs-icon-button" title="Refresh" type="button">↻</button></div>
+        <div id="curriculumList" class="cs-curriculum-list"><p class="cs-muted">Loading curricula…</p></div>
+        <button id="newCurriculumBtn" class="btn btn-primary cs-full" type="button">＋ Create curriculum</button>
+      </aside>
+
+      <section class="cs-workspace">
+        <div id="emptyState" class="cs-empty"><span>📚</span><h2>Welcome to Curriculum Studio</h2><p>Create or select a curriculum to start adding units, lessons, standards and resources.</p></div>
+
+        <div id="curriculumEditor" class="cs-hidden">
+          <div class="cs-editor-head">
+            <div><div class="eyebrow" id="selectedMeta">GRADE 1 · MATHEMATICS</div><h2 id="selectedTitle">Curriculum title</h2><p id="selectedDescription"></p></div>
+            <div class="cs-editor-actions"><span class="cs-status" id="selectedStatus">Draft</span><button id="publishBtn" class="cs-button cs-button-primary" type="button">Publish</button></div>
+          </div>
+
+          <div class="cs-tabs" role="tablist">
+            <button class="cs-tab active" data-tab="unitsTab" type="button">Units & lessons</button>
+            <button class="cs-tab" data-tab="documentsTab" type="button">Documents</button>
+            <button class="cs-tab" data-tab="standardsTab" type="button">Standards</button>
+          </div>
+
+          <section id="unitsTab" class="cs-tab-panel">
+            <div class="cs-section-title"><div><h3>Learning units</h3><p>Organise the curriculum into teachable units.</p></div><button id="addUnitBtn" class="cs-button cs-button-primary" type="button">＋ Add unit</button></div>
+            <div id="unitList" class="cs-unit-list"></div>
+          </section>
+
+          <section id="documentsTab" class="cs-tab-panel cs-hidden">
+            <div class="cs-section-title"><div><h3>Curriculum documents</h3><p>Upload existing PDFs or generate a lesson PDF.</p></div></div>
+            <form id="uploadDocumentForm" class="cs-panel cs-form-grid">
+              <label>Attach to
+                <select id="documentUnit" required><option value="">Select unit</option></select>
+              </label>
+              <label>Document type
+                <select id="documentKind"><option value="resource">Resource</option><option value="lesson_plan">Lesson plan</option><option value="worksheet">Worksheet</option><option value="answer_key">Answer key</option><option value="assessment">Assessment</option></select>
+              </label>
+              <label class="cs-span-2">PDF file<input type="file" id="documentFile" accept="application/pdf" required></label>
+              <button class="btn btn-primary" type="submit">Upload PDF</button>
+              <p class="cs-feedback" id="uploadFeedback" role="status"></p>
+            </form>
+            <div id="documentList" class="cs-document-list"></div>
+          </section>
+
+          <section id="standardsTab" class="cs-tab-panel cs-hidden">
+            <div class="cs-section-title"><div><h3>Standards library</h3><p>Grade 1 Common Core Mathematics references.</p></div></div>
+            <div id="standardsList" class="cs-standards-list"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </section>
+  <div class="cs-toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<dialog id="curriculumDialog" class="cs-dialog">
+  <form id="curriculumForm" method="dialog">
+    <div class="cs-dialog-head"><div><div class="eyebrow">NEW PROGRAMME</div><h2>Create curriculum</h2></div><button class="cs-close" value="cancel" aria-label="Close">×</button></div>
+    <div class="cs-form-grid">
+      <label>Subject<input id="curriculumSubject" value="Mathematics" required></label>
+      <label>Grade<select id="curriculumGrade"><option value="1" selected>Grade 1</option><option value="2" >Grade 2</option><option value="3" >Grade 3</option><option value="4" >Grade 4</option><option value="5" >Grade 5</option><option value="6" >Grade 6</option><option value="7" >Grade 7</option><option value="8" >Grade 8</option><option value="9" >Grade 9</option><option value="10" >Grade 10</option><option value="11" >Grade 11</option><option value="12" >Grade 12</option></select></label>
+      <label class="cs-span-2">Curriculum title<input id="curriculumTitle" value="Learnify Mathematics – Grade 1" required></label>
+      <label>Pathway<select id="curriculumPathway"><option value="standard">Standard</option><option value="integrated">Integrated</option><option value="accelerated">Accelerated</option><option value="enrichment">Enrichment</option></select></label>
+      <label>Academic year<input id="curriculumYear" placeholder="2027–2028"></label>
+      <label class="cs-span-2">Description<textarea id="curriculumDescription" rows="3"></textarea></label>
+    </div>
+    <div class="cs-dialog-actions"><button class="cs-button cs-button-light" value="cancel">Cancel</button><button class="cs-button cs-button-primary" id="saveCurriculumBtn" value="default">Create curriculum</button></div>
+  </form>
+</dialog>
+
+<dialog id="unitDialog" class="cs-dialog">
+  <form id="unitForm" method="dialog">
+    <div class="cs-dialog-head"><div><div class="eyebrow">CURRICULUM CONTENT</div><h2>Add learning unit</h2></div><button class="cs-close" value="cancel" aria-label="Close">×</button></div>
+    <div class="cs-form-grid">
+      <label>Unit number<input type="number" id="unitNumber" min="1" value="1" required></label>
+      <label>Duration (weeks)<input type="number" id="unitDuration" min="0.5" step="0.5" value="3"></label>
+      <label class="cs-span-2">Unit title<input id="unitTitle" required placeholder="e.g. Number Sense and Counting"></label>
+      <label class="cs-span-2">Description<textarea id="unitDescription" rows="3"></textarea></label>
+    </div>
+    <div class="cs-dialog-actions"><button class="cs-button cs-button-light" value="cancel">Cancel</button><button class="cs-button cs-button-primary" id="saveUnitBtn" value="default">Save unit</button></div>
+  </form>
+</dialog>
+
+<dialog id="lessonDialog" class="cs-dialog">
+  <form id="lessonForm" method="dialog">
+    <div class="cs-dialog-head"><div><div class="eyebrow">LESSON BUILDER</div><h2>Add lesson</h2></div><button class="cs-close" value="cancel" aria-label="Close">×</button></div>
+    <div class="cs-form-grid">
+      <label>Lesson number<input type="number" id="lessonNumber" min="1" value="1" required></label>
+      <label>Duration (minutes)<input type="number" id="lessonDuration" min="10" max="180" value="60" required></label>
+      <label class="cs-span-2">Lesson title<input id="lessonTitle" required placeholder="e.g. Counting objects 0–10"></label>
+      <label>Learning track<select id="lessonDifficulty"><option value="foundation">Foundation</option><option value="core" selected>Core</option><option value="enrichment">Enrichment</option></select></label>
+      <label>Common Core standard<select id="lessonStandard"><option value="">Select standard (optional)</option></select></label>
+      <label class="cs-span-2">Lesson overview<textarea id="lessonOverview" rows="3" placeholder="What will students learn?"></textarea></label>
+      <label class="cs-span-2">Lesson content / teaching sequence<textarea id="lessonContent" rows="7" placeholder="Warm-up&#10;Explore&#10;Explain&#10;Guided practice&#10;Independent practice&#10;Exit ticket"></textarea></label>
+      <label class="cs-span-2">Teacher notes<textarea id="lessonTeacherNotes" rows="3"></textarea></label>
+    </div>
+    <div class="cs-dialog-actions"><button class="cs-button cs-button-light" value="cancel">Cancel</button><button class="cs-button cs-button-primary" id="saveLessonBtn" value="default">Save lesson</button></div>
+  </form>
+</dialog>
+</body>
+</html>

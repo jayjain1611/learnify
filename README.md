@@ -27,3 +27,11 @@ A responsive multi-page website for Learnify, a personalised online tutoring bra
 
 ## GitHub Pages preview
 In repository Settings → Pages, select Deploy from a branch, choose `main` and `/(root)`, then save.
+
+
+## Curriculum Studio (admin preview)
+
+A database-backed curriculum workspace is available at `curriculum-studio.html`.
+It uses Supabase for authentication, PostgreSQL, private PDF storage and PDF-generation Edge Functions.
+
+See [Curriculum Studio setup](docs/CURRICULUM_STUDIO_SETUP.md) before using it. The page will not connect until a Supabase project is configured in `supabase-config.js` and the listed SQL migrations and Edge Function are deployed. Never put a Supabase service-role key in browser code.
