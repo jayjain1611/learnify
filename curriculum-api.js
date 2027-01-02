@@ -22,8 +22,13 @@
     async createUnit(payload) {
       return unwrap(await client().from("units").insert(payload).select().single());
     },
-    async createLesson(payload) {
-      return unwrap(await client().from("lessons").insert(payload).select().single());
+    async createLesson(payload,standardId) {
+      const lesson=unwrap(await client().from("lessons").insert(payload).select().single());
+      if (standardId) {
+        const link=await client().from("lesson_standards").insert({lesson_id:lesson.id,standard_id:standardId});
+        if(link.error) throw link.error;
+      }
+      return lesson;
     },
     async listStandards() {
       return unwrap(await client().from("standards").select("*").eq("framework","CCSS-M").order("code"));
