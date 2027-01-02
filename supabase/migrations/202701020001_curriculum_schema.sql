@@ -2,10 +2,10 @@
 -- Apply in Supabase SQL Editor. Safe to re-run where CREATE IF NOT EXISTS is used.
 create extension if not exists pgcrypto;
 
-create type public.app_role as enum ('admin', 'teacher', 'student', 'parent');
-create type public.content_status as enum ('draft', 'review', 'published', 'archived');
-create type public.document_kind as enum ('lesson_plan', 'worksheet', 'answer_key', 'assessment', 'resource');
-create type public.document_source as enum ('generated', 'manual_upload');
+do $ begin create type public.app_role as enum ('admin', 'teacher', 'student', 'parent'); exception when duplicate_object then null; end $;
+do $ begin create type public.content_status as enum ('draft', 'review', 'published', 'archived'); exception when duplicate_object then null; end $;
+do $ begin create type public.document_kind as enum ('lesson_plan', 'worksheet', 'answer_key', 'assessment', 'resource'); exception when duplicate_object then null; end $;
+do $ begin create type public.document_source as enum ('generated', 'manual_upload'); exception when duplicate_object then null; end $;
 
 create table if not exists public.user_roles (
   user_id uuid not null references auth.users(id) on delete cascade,
