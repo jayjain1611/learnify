@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://learnifyme.com/</loc></url>
-<url><loc>https://learnifyme.com/mathematics.html</loc></url>
-<url><loc>https://learnifyme.com/science.html</loc></url>
-<url><loc>https://learnifyme.com/about.html</loc></url>
-<url><loc>https://learnifyme.com/contact.html</loc></url>
-<url><loc>https://learnifyme.com/privacy.html</loc></url>
+  <url><loc>https://jayjain1611.github.io/learnify/</loc></url>
+  <url><loc>https://jayjain1611.github.io/learnify/programs.html</loc></url>
+  <url><loc>https://jayjain1611.github.io/learnify/sat-math.html</loc></url>
+  <url><loc>https://jayjain1611.github.io/learnify/mathematics.html</loc></url>
+  <url><loc>https://jayjain1611.github.io/learnify/science.html</loc></url>
+  <url><loc>https://jayjain1611.github.io/learnify/about.html</loc></url>
+  <url><loc>https://jayjain1611.github.io/learnify/contact.html</loc></url>
+  <url><loc>https://jayjain1611.github.io/learnify/privacy.html</loc></url>
 </urlset>
