@@ -92,6 +92,17 @@ Managers and administrators can create and publish curricula, units, topics, les
 
 **Database tables added:** `curriculum_policy_settings`, `curricula`, `curriculum_standards`, `curriculum_units`, `curriculum_topics`, `curriculum_topic_standards`, `curriculum_lessons`, `curriculum_assessments`, `curriculum_questions`, and `curriculum_documents`. The Supabase Data API automatically exposes these database-backed endpoints subject to authenticated grants and Row Level Security. Current Supabase REST API guidance: https://supabase.com/docs/guides/api. Private Storage access uses RLS and signed URLs: https://supabase.com/docs/guides/storage/security/access-control.
 
+### Starter curriculum already loaded
+
+The production database now contains **Learnify Mathematics — Grade 6** (`US-CCSS-MATH-G6-STARTER-2027`). It is saved as **Draft** for academic review, not learner-visible publication. The starter currently contains:
+
+- 5 units covering ratios/proportional relationships, the number system, expressions/equations, geometry, and statistics/data distributions.
+- 12 topics and 12 detailed 60-minute lesson plans.
+- 29 Grade 6 Common Core standards mapped to the relevant topics.
+- 5 practice assessments with 15 sample questions and staff-only answer keys.
+
+The course outline follows the official Common Core Grade 6 overview and domain structure. It is a Learnify teaching plan organised around those standards, not an official Common Core publication. Review and add any state, district or school-specific requirements before changing the course to Published.
+
 ## Family accounts (multi-child)
 
 One Parent login can be linked to multiple Student accounts through **Admin/Manager → Family links**. The parent portal now has an **All children / individual child** selector and filters bookings, assignments, visible lesson notes, invoices and feedback by the selected student. Class requests display the linked learner's name. The current data model expects each child to have a separate Student authentication account; a no-login child profile managed entirely by a parent has not yet been built. Use separate test accounts and link them through Family links before testing the parent dashboard.
