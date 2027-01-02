@@ -8,7 +8,7 @@ This implementation adds the first database-backed Curriculum Studio to the exis
 - Row Level Security (RLS) policies and a private Storage bucket.
 - Grade 1 Common Core Mathematics standards seed data.
 - Admin sign-in and Curriculum Studio UI.
-- CRUD for curriculum versions, units and lessons.
+- Admin creation of curriculum versions, units and lessons; curriculum publishing cascades to its units and lessons.
 - Lesson-to-standard mapping.
 - Manual PDF upload and signed-link access.
 - Supabase Edge Function for generated lesson-plan PDFs.
