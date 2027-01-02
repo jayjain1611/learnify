@@ -105,6 +105,16 @@ Tutors and authorised academic staff may access answer keys and worked solutions
 
 Worked solutions should explain the method, not merely give the final answer. Marking guidance should identify the expected reasoning and acceptable equivalent approaches where applicable.
 
+### 5.5 Lesson notes and class-resource release
+
+The published course outline may show learners the units, topics and learning objectives so they understand the course progression. **Detailed lesson notes are not available immediately.**
+
+Learner-facing lesson plans, explanations, student summaries, tutor-shared class notes and documents attached to a specific lesson are released only after the corresponding scheduled class is marked **Completed** in Learnify. A curriculum or lesson being Published does not, by itself, unlock its notes.
+
+The class booking must be linked to the relevant curriculum lesson. The tutor marks the class Completed after teaching; the learner and linked parent can then access the notes and lesson-specific resources for that completed class. Tutors and authorised academic staff may access teaching materials before the class for preparation.
+
+General course-level resources that are not attached to a specific lesson follow the normal curriculum publication and visibility rules. Staff-only tutor notes, answer keys and marking guidance remain protected.
+
 ## 6. Assessment rhythm
 
 Learnify uses both continuous checks and formal topic/unit assessments.
@@ -195,5 +205,6 @@ The database-backed policy record stores these confirmed selections:
 - Tutor guide: detailed.
 - Programmes: school curriculum and enrichment.
 - High-school pathways: both.
+- Lesson notes and lesson-linked resources: release after the corresponding class is marked Completed.
 
 This policy governs curriculum design. It does not by itself publish any curriculum or automatically assign a published homework set to a booking; those actions follow the separate application workflows described in the implementation specification.
