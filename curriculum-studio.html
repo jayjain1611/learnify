@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curriculum Studio | Learnify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=reference-2027">
+<style>
+:root{--studio-ink:#172d36;--studio-muted:#647780;--studio-line:#e1e9e7;--studio-bg:#f6faf8;--studio-teal:#0f9488}
+body{background:var(--studio-bg);color:var(--studio-ink)}
+.studio-header{background:#fff;border-bottom:1px solid var(--studio-line);position:sticky;top:0;z-index:5}
+.studio-head-inner{max-width:1440px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.studio-brand{font-size:22px;font-weight:900;color:var(--studio-ink);text-decoration:none}
+.studio-brand span{color:var(--studio-teal)}
+.studio-wrap{max-width:1440px;margin:24px auto;padding:0 22px 48px}
+.studio-title{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.studio-title h1{font-size:30px;margin:0 0 4px}
+.studio-title p{margin:0;color:var(--studio-muted)}
+.studio-grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}
+.studio-card{background:#fff;border:1px solid var(--studio-line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 5px 22px rgba(30,60,60,.035)}
+.studio-card h2,.studio-card h3{margin:0 0 12px}
+.studio-card h2{font-size:20px}.studio-card h3{font-size:16px}
+.studio-list{display:grid;gap:7px}
+.studio-item{width:100%;border:1px solid transparent;background:#f6faf8;border-radius:11px;padding:11px 12px;text-align:left;cursor:pointer;color:var(--studio-ink);font:inherit}
+.studio-item.active{background:#e8f8f3;border-color:#a8ddd0}
+.studio-item strong{display:block}.studio-item small{display:block;color:var(--studio-muted);margin-top:2px}
+.studio-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.studio-field{display:flex;flex-direction:column;gap:5px}.studio-field.full{grid-column:1/-1}
+.studio-field label{font-size:12px;font-weight:800;color:#4d626b}
+.studio-field input,.studio-field select,.studio-field textarea{width:100%;border:1px solid #d8e3df;border-radius:9px;padding:10px 11px;font:inherit;background:#fff;color:var(--studio-ink);box-sizing:border-box}
+.studio-field textarea{min-height:76px;resize:vertical}
+.studio-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.studio-btn{border:0;border-radius:10px;padding:10px 14px;background:#0f9488;color:#fff;font-weight:800;font:inherit;cursor:pointer}
+.studio-btn.secondary{background:#edf5f2;color:#29454b}.studio-btn.danger{background:#fff0ee;color:#a13d35}
+.studio-btn:disabled{opacity:.55;cursor:not-allowed}
+.studio-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.studio-pill{border:1px solid var(--studio-line);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer;font:inherit;color:var(--studio-ink)}
+.studio-pill.active{background:#e8f8f3;border-color:#8fd0c0;font-weight:800}
+.studio-muted{color:var(--studio-muted);font-size:13px}
+.studio-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #edf1ef}
+.studio-row:first-child{border-top:0}
+.studio-row p{margin:4px 0;color:var(--studio-muted);font-size:13px}
+.studio-tag{display:inline-block;border-radius:999px;padding:4px 8px;background:#f0f4f2;color:#46605c;font-size:11px;font-weight:800;text-transform:capitalize}
+.studio-tag.published{background:#e3f7ee;color:#14734f}.studio-tag.archived{background:#f3f0f0;color:#777}
+.studio-empty{border:1px dashed #cad8d3;background:#fbfdfc;border-radius:12px;padding:20px;text-align:center;color:var(--studio-muted)}
+.studio-alert{padding:11px 13px;background:#fff8e8;color:#75551b;border-radius:10px;margin-bottom:14px;font-size:13px}
+.studio-help{font-size:12px;color:var(--studio-muted);line-height:1.5}
+.studio-inline{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.studio-inline select{border:1px solid #d8e3df;border-radius:8px;padding:7px;background:#fff}
+.studio-section{margin-top:18px}
+.studio-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.studio-section-head h3{margin:0}
+#toast{position:fixed;bottom:22px;right:22px;background:#173f36;color:#fff;padding:12px 16px;border-radius:11px;box-shadow:0 8px 30px #0002;z-index:20;max-width:min(420px,calc(100% - 44px))}
+.hidden{display:none!important}
+@media(max-width:850px){.studio-grid{grid-template-columns:1fr}.studio-title{display:block}.studio-title .studio-actions{margin-top:12px}}
+@media(max-width:560px){.studio-wrap{padding:0 12px 32px}.studio-head-inner{padding:12px}.studio-form{grid-template-columns:1fr}.studio-field.full{grid-column:auto}.studio-title h1{font-size:25px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="studio-header"><div class="studio-head-inner"><a class="studio-brand" href="index.html">Learnify<span> ✦</span></a><div class="studio-inline"><span id="account-label" class="studio-muted"></span><a class="studio-btn secondary" href="portal.html">← Back to portal</a><button id="signout" class="studio-btn secondary">Sign out</button></div></div></header>
+<main class="studio-wrap">
+<div class="studio-title"><div><div class="eyebrow">ACADEMIC OPERATIONS</div><h1>Curriculum Studio</h1><p>Build, organise, publish and export Learnify's teaching programmes.</p></div><div class="studio-actions"><span class="studio-tag">60-minute lesson standard</span><span class="studio-tag">School + enrichment</span></div></div>
+<div id="studio-alert" class="studio-alert hidden"></div>
+<div id="studio-root"><div class="studio-card">Loading Curriculum Studio…</div></div>
+</main>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';
+const db=createClient('https://zfdlexobfbysavvbkntm.supabase.co','sb_publishable_W6Dij3I_bEas1RuDXyuEww_Ah3OQ31-',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const splitLines=v=>String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const state={user:null,profile:null,curricula:[],subjects:[],units:[],topics:[],lessons:[],assessments:[],questions:[],documents:[],curriculumId:null,unitId:null,topicId:null,assessmentId:null};
+const lessonSegments=[
+ {phase:'Warm-up and retrieval',minutes:5,description:'Connect the lesson to prior learning and surface misconceptions.'},
+ {phase:'Concept introduction',minutes:10,description:'Model the key idea with clear examples and visual representations.'},
+ {phase:'Guided exploration',minutes:15,description:'Explore examples together and check understanding through questions.'},
+ {phase:'Application and practice',minutes:20,description:'Apply the concept to progressively challenging, real-world tasks.'},
+ {phase:'Reflection and exit ticket',minutes:10,description:'Summarise learning, identify next steps and check mastery.'}
+];
+function toast(message,error=false){$('toast').textContent=message;$('toast').style.background=error?'#8d3636':'#173f36';$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),4200)}
+function alertBox(message){$('studio-alert').textContent=message;$('studio-alert').classList.remove('hidden')}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+function statusTag(value){return '<span class="studio-tag '+esc(value)+'">'+esc(value)+'</span>'}
+function button(label,action,kind='secondary'){return '<button class="studio-btn '+kind+'" type="button" data-action="'+esc(action)+'">'+esc(label)+'</button>'}
+async function requireSession(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error||!session){location.href='portal.html';return false}
+ state.user=session.user;
+ const {data:p,error:e}=await db.from('profiles').select('id,display_name,email,role').eq('id',session.user.id).single();
+ if(e||!p||!['admin','manager'].includes(p.role)){alertBox('Curriculum Studio is restricted to Learnify administrators and managers.');setTimeout(()=>location.href='portal.html',1600);return false}
+ state.profile=p;$('account-label').textContent=(p.display_name||p.email)+' · '+p.role;
+ return true;
+}
+async function loadBase(){
+ const [c,s]=await Promise.all([
+  db.from('curricula').select('*').order('updated_at',{ascending:false}),
+  db.from('subjects').select('id,name,active,sort_order').eq('active',true).order('sort_order')
+ ]);
+ if(c.error)throw c.error;if(s.error)throw s.error;
+ state.curricula=c.data||[];state.subjects=s.data||[];
+ if(state.curriculumId&&!state.curricula.some(x=>x.id===state.curriculumId))state.curriculumId=null;
+ if(state.curriculumId)await loadCurriculumDetails();else clearDetails();
+}
+function clearDetails(){state.units=[];state.topics=[];state.lessons=[];state.assessments=[];state.questions=[];state.documents=[];state.unitId=null;state.topicId=null;state.assessmentId=null}
+async function loadCurriculumDetails(){
+ const [u,d]=await Promise.all([
+  db.from('curriculum_units').select('*').eq('curriculum_id',state.curriculumId).order('sequence_no'),
+  db.from('curriculum_documents').select('*').eq('curriculum_id',state.curriculumId).order('created_at',{ascending:false})
+ ]);
+ if(u.error)throw u.error;if(d.error)throw d.error;
+ state.units=u.data||[];state.documents=d.data||[];
+ if(!state.units.some(x=>x.id===state.unitId))state.unitId=state.units[0]?.id||null;
+ await loadUnitDetails();
+}
+async function loadUnitDetails(){
+ state.topics=[];state.lessons=[];state.assessments=[];state.questions=[];state.topicId=null;state.assessmentId=null;
+ if(!state.unitId)return;
+ const {data,error}=await db.from('curriculum_topics').select('*').eq('unit_id',state.unitId).order('sequence_no');
+ if(error)throw error;state.topics=data||[];
+ if(state.topics.length){state.topicId=state.topics[0].id;await loadTopicDetails()}
+}
+async function loadTopicDetails(){
+ state.lessons=[];state.assessments=[];state.questions=[];state.assessmentId=null;
+ if(!state.topicId)return;
+ const [l,a]=await Promise.all([
+  db.from('curriculum_lessons').select('*').eq('topic_id',state.topicId).order('created_at',{ascending:false}),
+  db.from('curriculum_assessments').select('*').eq('topic_id',state.topicId).order('created_at',{ascending:false})
+ ]);
+ if(l.error)throw l.error;if(a.error)throw a.error;
+ state.lessons=l.data||[];state.assessments=a.data||[];
+ if(state.assessments.length){state.assessmentId=state.assessments[0].id;await loadQuestions()}
+}
+async function loadQuestions(){
+ if(!state.assessmentId){state.questions=[];return}
+ const {data,error}=await db.from('curriculum_questions').select('*').eq('assessment_id',state.assessmentId).order('sequence_no');
+ if(error)throw error;state.questions=data||[];
+}
+function currForm(){return '<form id="curriculum-form" class="studio-form"><div class="studio-field"><label>Curriculum code *</label><input name="code" required placeholder="US-CC-MATH-G1-8"></div><div class="studio-field"><label>Curriculum title *</label><input name="title" required placeholder="US Common Core Mathematics"></div><div class="studio-field"><label>Board / framework *</label><input name="board" required placeholder="US Common Core / Cambridge / IGCSE"></div><div class="studio-field"><label>Country code</label><input name="country_code" maxlength="2" placeholder="US"></div><div class="studio-field"><label>Grade band</label><input name="grade_band" placeholder="Grades 1–8"></div><div class="studio-field"><label>Programme type</label><select name="programme_type"><option value="school">School curriculum</option><option value="enrichment">Enrichment</option><option value="test_prep">Test preparation</option></select></div><div class="studio-field full"><label>Grade levels (one per line)</label><textarea name="grade_levels" placeholder="Grade 1&#10;Grade 2&#10;Grade 3"></textarea></div><div class="studio-field full"><label>Description</label><textarea name="description" placeholder="Scope, audience and intended outcomes"></textarea></div><div class="studio-field full"><button class="studio-btn" type="submit">Create curriculum</button></div></form>'}
+function unitForm(){return '<form id="unit-form" class="studio-form"><div class="studio-field"><label>Subject *</label><select name="subject_id" required>'+state.subjects.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join('')+'</select></div><div class="studio-field"><label>Grade level *</label><input name="grade_level" required placeholder="Grade 7"></div><div class="studio-field"><label>Term / semester</label><input name="term" placeholder="Term 1"></div><div class="studio-field"><label>Sequence number</label><input name="sequence_no" type="number" min="1" value="'+(state.units.length+1)+'"></div><div class="studio-field full"><label>Unit title *</label><input name="title" required placeholder="Fractions and proportional reasoning"></div><div class="studio-field full"><label>Unit description</label><textarea name="description"></textarea></div><div class="studio-field full"><label>Learning outcomes (one per line)</label><textarea name="learning_outcomes"></textarea></div><div class="studio-field full"><button class="studio-btn" type="submit">Add unit</button></div></form>'}
+function topicForm(){return '<form id="topic-form" class="studio-form"><div class="studio-field full"><label>Topic title *</label><input name="title" required placeholder="Equivalent fractions"></div><div class="studio-field"><label>Sequence number</label><input name="sequence_no" type="number" min="1" value="'+(state.topics.length+1)+'"></div><div class="studio-field"><label>Estimated teaching time (minutes)</label><input name="estimated_minutes" type="number" min="5" max="600" value="60"></div><div class="studio-field full"><label>Description</label><textarea name="description"></textarea></div><div class="studio-field full"><label>Learning objectives (one per line)</label><textarea name="learning_objectives" required placeholder="Compare fractions using common denominators"></textarea></div><div class="studio-field"><label>Key vocabulary (one per line)</label><textarea name="key_vocabulary"></textarea></div><div class="studio-field"><label>Prerequisite topics (one per line)</label><textarea name="prerequisites"></textarea></div><div class="studio-field full"><button class="studio-btn" type="submit">Add topic</button></div></form>'}
+function lessonForm(){return '<form id="lesson-form" class="studio-form"><div class="studio-field full"><label>Lesson title *</label><input name="title" required placeholder="Understanding equivalent fractions"></div><div class="studio-field"><label>Duration</label><select name="lesson_duration_minutes"><option value="60" selected>60 minutes (Learnify standard)</option><option value="45">45 minutes</option><option value="90">90 minutes</option></select></div><div class="studio-field"><label>Lesson type</label><select name="lesson_type"><option value="core">Core lesson</option><option value="enrichment">Enrichment</option><option value="revision">Revision</option><option value="assessment">Assessment</option></select></div><div class="studio-field full"><label>Learning objectives (one per line)</label><textarea name="learning_objectives" placeholder="What should learners know or do by the end?"></textarea></div><div class="studio-field full"><label>Teaching approach</label><input name="teaching_approach" value="Concept-based, interactive and application-oriented"></div><div class="studio-field full"><label>Materials (one per line)</label><textarea name="materials"></textarea></div><div class="studio-field full"><label>Teacher notes</label><textarea name="teacher_notes"></textarea></div><div class="studio-field full"><label>Student summary</label><textarea name="student_summary"></textarea></div><div class="studio-field full"><button class="studio-btn" type="submit">Create lesson</button></div></form>'}
+function assessmentForm(){return '<form id="assessment-form" class="studio-form"><div class="studio-field full"><label>Assessment title *</label><input name="title" required placeholder="Equivalent fractions practice"></div><div class="studio-field"><label>Assessment type</label><select name="assessment_type"><option value="diagnostic">Diagnostic</option><option value="practice" selected>Practice</option><option value="formative">Formative</option><option value="summative">Summative</option><option value="project">Project</option></select></div><div class="studio-field"><label>Difficulty</label><select name="difficulty"><option value="foundation">Foundation</option><option value="standard">Standard</option><option value="advanced">Advanced</option><option value="mixed" selected>Mixed</option></select></div><div class="studio-field"><label>Duration (minutes)</label><input name="duration_minutes" type="number" min="1" value="20"></div><div class="studio-field"><label>Maximum score</label><input name="max_score" type="number" min="0" step=".5" value="10"></div><div class="studio-field full"><label>Instructions</label><textarea name="instructions"></textarea></div><div class="studio-field full"><button class="studio-btn" type="submit">Create assessment</button></div></form>'}
+function questionForm(){return '<form id="question-form" class="studio-form"><div class="studio-field"><label>Question number</label><input name="question_no" type="number" min="1" value="'+(state.questions.length+1)+'" required></div><div class="studio-field"><label>Question type</label><select name="question_type"><option value="multiple_choice">Multiple choice</option><option value="multi_select">Multiple select</option><option value="short_answer">Short answer</option><option value="extended_response">Extended response</option><option value="true_false">True / False</option><option value="numeric">Numeric</option></select></div><div class="studio-field full"><label>Question prompt *</label><textarea name="prompt" required placeholder="Enter the question text"></textarea></div><div class="studio-field full"><label>Options (one per line; for choice questions)</label><textarea name="options" placeholder="A. ...&#10;B. ...&#10;C. ...&#10;D. ..."></textarea></div><div class="studio-field"><label>Correct answer (staff-only) *</label><input name="correct_answer" required placeholder="B"></div><div class="studio-field"><label>Marks</label><input name="marks" type="number" min="0" step=".5" value="1"></div><div class="studio-field full"><label>Explanation / marking guidance</label><textarea name="explanation"></textarea></div><div class="studio-field full"><button class="studio-btn" type="submit">Add question</button><p class="studio-help">Correct answers are stored separately from the learner-facing curriculum and are protected by database access policies.</p></div></form>'}
+function documentsPanel(){
+ const rows=state.documents.map(d=>'<div class="studio-row"><div><strong>'+esc(d.title)+'</strong><p>'+esc(d.document_type.replaceAll('_',' '))+' · '+esc(d.source_type)+' · '+statusTag(d.status)+(d.visible_to_learners?' · Learner-visible':' · Staff-only')+'</p></div><div class="studio-inline"><button class="studio-btn secondary" data-doc-open="'+d.id+'">Open</button>'+button('Publish','publish-doc:'+d.id,'secondary')+'</div></div>').join('');
+ return '<div class="studio-card studio-section"><div class="studio-section-head"><h3>PDFs and learning resources</h3></div><p class="studio-muted">Upload existing PDFs or generate a lesson-plan PDF directly from the curriculum data. Files remain in a private bucket; learner access is granted only to published learner-visible documents.</p><form id="upload-form" class="studio-form"><div class="studio-field full"><label>Document title *</label><input name="title" required placeholder="Unit worksheet / lesson resource"></div><div class="studio-field"><label>Document type</label><select name="document_type"><option value="curriculum_pdf">Curriculum PDF</option><option value="lesson_plan">Lesson plan</option><option value="worksheet">Worksheet</option><option value="answer_key">Answer key</option><option value="reading">Reading</option><option value="slides">Slides</option><option value="other">Other</option></select></div><div class="studio-field"><label>File (PDF, PNG or JPG) *</label><input name="file" type="file" accept="application/pdf,image/png,image/jpeg" required></div><div class="studio-field"><label>Visibility</label><select name="visible_to_learners"><option value="false">Staff only</option><option value="true">Learners and parents</option></select></div><div class="studio-field"><label>Publish status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></div><div class="studio-field full"><button class="studio-btn" type="submit">Upload resource</button></div></form><div class="studio-section">'+(rows||'<div class="studio-empty">No documents have been added to this curriculum yet.</div>')+'</div></div>';
+}
+function render(){
+ const curriculum=state.curricula.find(x=>x.id===state.curriculumId);
+ const unit=state.units.find(x=>x.id===state.unitId);
+ const topic=state.topics.find(x=>x.id===state.topicId);
+ const curriculumList=state.curricula.map(c=>'<button class="studio-item '+(c.id===state.curriculumId?'active':'')+'" data-curriculum="'+c.id+'"><strong>'+esc(c.title)+'</strong><small>'+esc(c.code)+' · '+esc(c.board)+' · '+esc(c.status)+'</small></button>').join('');
+ let main='';
+ if(!curriculum){
+  main='<div class="studio-card"><h2>Create your first curriculum</h2><p class="studio-muted">Start with a board or framework, then organise it by subject, grade, unit, topic and lesson.</p>'+currForm()+'</div><div class="studio-card"><h3>Current academic defaults</h3><p>Programme types: <b>School curriculum and enrichment</b></p><p>Standard lesson: <b>60 minutes</b></p><p>Teaching approach: <b>Concept-based, interactive and application-oriented</b></p><p class="studio-help">These defaults are applied to new lessons and can be edited by a manager or administrator.</p></div>';
+ }else{
+  const unitList=state.units.map(u=>'<button class="studio-item '+(u.id===state.unitId?'active':'')+'" data-unit="'+u.id+'"><strong>'+esc(u.title)+'</strong><small>'+esc(state.subjects.find(s=>s.id===u.subject_id)?.name||u.subject_id)+' · '+esc(u.grade_level)+' · '+esc(u.status)+'</small></button>').join('');
+  const topicList=state.topics.map(t=>'<button class="studio-item '+(t.id===state.topicId?'active':'')+'" data-topic="'+t.id+'"><strong>'+esc(t.title)+'</strong><small>'+esc(t.estimated_minutes)+' min · '+esc(t.status)+'</small></button>').join('');
+  const lessonRows=state.lessons.map(l=>'<div class="studio-row"><div><strong>'+esc(l.title)+'</strong><p>'+esc(l.lesson_duration_minutes)+' min · '+esc(l.lesson_type)+' · '+statusTag(l.status)+'</p><p>'+esc(l.teaching_approach)+'</p></div><div class="studio-inline"><button class="studio-btn secondary" data-generate-pdf="'+l.id+'">Generate PDF</button>'+button('Publish','publish-lesson:'+l.id,'secondary')+'</div></div>').join('');
+  const assessmentRows=state.assessments.map(a=>'<div class="studio-row"><div><strong>'+esc(a.title)+'</strong><p>'+esc(a.assessment_type)+' · '+esc(a.difficulty)+' · '+esc(a.max_score)+' marks · '+statusTag(a.status)+'</p></div><div class="studio-inline"><button class="studio-btn secondary" data-assessment="'+a.id+'">Questions</button>'+button('Publish','publish-assessment:'+a.id,'secondary')+'</div></div>').join('');
+  let questionSection='';
+  if(state.assessmentId){
+   const assessment=state.assessments.find(a=>a.id===state.assessmentId);
+   const questions=state.questions.map(q=>'<div class="studio-row"><div><strong>Q'+esc(q.question_no)+' · '+esc(q.question_type.replaceAll('_',' '))+'</strong><p>'+esc(q.prompt?.text||'')+'</p><p>'+esc(q.marks)+' marks · Correct answer protected</p></div></div>').join('');
+   questionSection='<div class="studio-card studio-section"><h3>Question bank · '+esc(assessment?.title||'Selected assessment')+'</h3><p class="studio-help">Question prompts and choices are only readable by tutors and management; correct answers are never returned to student or parent accounts.</p>'+questionForm()+'<div class="studio-section">'+(questions||'<div class="studio-empty">No questions yet.</div>')+'</div></div>';
+  }
+  main='<div class="studio-card"><div class="studio-section-head"><div><h2>'+esc(curriculum.title)+'</h2><p class="studio-muted">'+esc(curriculum.code)+' · '+esc(curriculum.board)+' · '+esc(curriculum.programme_type.replaceAll('_',' '))+'</p></div><div class="studio-inline">'+statusTag(curriculum.status)+'<select id="curriculum-status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div></div><p>'+esc(curriculum.description||'No curriculum description has been added.')+'</p><p class="studio-muted">Grades: '+esc(curriculum.grade_levels.join(', ')||curriculum.grade_band||'Not specified')+' · Version '+esc(curriculum.version)+'</p></div>';
+  main+='<div class="studio-card"><div class="studio-section-head"><h3>1. Units</h3><span class="studio-tag">'+state.units.length+' units</span></div>'+unitForm()+'<div class="studio-section">'+(unitList||'<div class="studio-empty">Create the first unit for this curriculum.</div>')+'</div></div>';
+  if(unit){
+   main+='<div class="studio-card"><div class="studio-section-head"><div><h3>2. Topics · '+esc(unit.title)+'</h3><p class="studio-muted">'+esc(unit.grade_level)+' · '+esc(state.subjects.find(s=>s.id===unit.subject_id)?.name||unit.subject_id)+'</p></div><span class="studio-tag">'+state.topics.length+' topics</span></div>'+topicForm()+'<div class="studio-section">'+(topicList||'<div class="studio-empty">Add the first topic to this unit.</div>')+'</div></div>';
+  }
+  if(topic){
+   main+='<div class="studio-card"><div class="studio-section-head"><div><h3>3. Lessons · '+esc(topic.title)+'</h3><p class="studio-muted">'+esc(topic.learning_objectives.join(' · '))+'</p></div><span class="studio-tag">'+state.lessons.length+' lessons</span></div>'+lessonForm()+'<div class="studio-section">'+(lessonRows||'<div class="studio-empty">No lessons yet. Create the first lesson.</div>')+'</div></div>';
+   main+='<div class="studio-card studio-section"><div class="studio-section-head"><h3>4. Assessments</h3><span class="studio-tag">'+state.assessments.length+' assessments</span></div>'+assessmentForm()+'<div class="studio-section">'+(assessmentRows||'<div class="studio-empty">No assessments yet.</div>')+'</div></div>'+questionSection;
+  }
+  main+=documentsPanel();
+ }
+ $('studio-root').innerHTML='<div class="studio-grid"><aside><div class="studio-card"><div class="studio-section-head"><h2>Curricula</h2><span class="studio-tag">'+state.curricula.length+'</span></div><div class="studio-list">'+(curriculumList||'<div class="studio-empty">No curricula yet.</div>')+'</div></div><div class="studio-card"><h3>Academic policy</h3><p class="studio-muted">Learnify delivers both school-curriculum support and enrichment programmes.</p><p><b>60-minute lessons</b></p><p>Concept-based, interactive and application-oriented teaching.</p></div></aside><section>'+main+'</section></div>';
+ if(curriculum){$('curriculum-status').value=curriculum.status}
+ bindEvents();
+}
+function bindEvents(){
+ document.querySelectorAll('[data-curriculum]').forEach(b=>b.onclick=async()=>{state.curriculumId=b.dataset.curriculum;state.unitId=null;state.topicId=null;try{await loadCurriculumDetails();render()}catch(e){toast(e.message,true)}});
+ document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=async()=>{state.unitId=b.dataset.unit;try{await loadUnitDetails();render()}catch(e){toast(e.message,true)}});
+ document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=async()=>{state.topicId=b.dataset.topic;try{await loadTopicDetails();render()}catch(e){toast(e.message,true)}});
+ document.querySelectorAll('[data-assessment]').forEach(b=>b.onclick=async()=>{state.assessmentId=b.dataset.assessment;try{await loadQuestions();render()}catch(e){toast(e.message,true)}});
+ const cf=$('curriculum-form');if(cf)cf.onsubmit=async e=>{e.preventDefault();const d=formData(cf);const payload={code:d.code.trim().toUpperCase(),title:d.title.trim(),board:d.board.trim(),country_code:d.country_code.trim().toUpperCase()||null,grade_band:d.grade_band.trim()||null,grade_levels:splitLines(d.grade_levels),programme_type:d.programme_type,description:d.description.trim()||null,owner_id:state.user.id};const {data,error}=await db.from('curricula').insert(payload).select().single();if(error)return toast(error.message,true);state.curriculumId=data.id;await loadBase();render();toast('Curriculum created.')};
+ const uf=$('unit-form');if(uf)uf.onsubmit=async e=>{e.preventDefault();const d=formData(uf);const {data,error}=await db.from('curriculum_units').insert({curriculum_id:state.curriculumId,subject_id:d.subject_id,grade_level:d.grade_level.trim(),term:d.term.trim()||null,title:d.title.trim(),description:d.description.trim()||null,learning_outcomes:splitLines(d.learning_outcomes),sequence_no:Number(d.sequence_no)||1}).select().single();if(error)return toast(error.message,true);state.unitId=data.id;state.topicId=null;await loadCurriculumDetails();render();toast('Unit added.')};
+ const tf=$('topic-form');if(tf)tf.onsubmit=async e=>{e.preventDefault();const d=formData(tf);const {data,error}=await db.from('curriculum_topics').insert({unit_id:state.unitId,title:d.title.trim(),description:d.description.trim()||null,sequence_no:Number(d.sequence_no)||1,estimated_minutes:Number(d.estimated_minutes)||60,learning_objectives:splitLines(d.learning_objectives),key_vocabulary:splitLines(d.key_vocabulary),prerequisites:splitLines(d.prerequisites)}).select().single();if(error)return toast(error.message,true);state.topicId=data.id;await loadUnitDetails();state.topicId=data.id;await loadTopicDetails();render();toast('Topic added.')};
+ const lf=$('lesson-form');if(lf)lf.onsubmit=async e=>{e.preventDefault();const d=formData(lf);const {error}=await db.from('curriculum_lessons').insert({topic_id:state.topicId,title:d.title.trim(),lesson_duration_minutes:Number(d.lesson_duration_minutes),lesson_type:d.lesson_type,learning_objectives:splitLines(d.learning_objectives),teaching_approach:d.teaching_approach.trim(),lesson_segments:lessonSegments,materials:splitLines(d.materials),teacher_notes:d.teacher_notes.trim()||null,student_summary:d.student_summary.trim()||null,created_by:state.user.id});if(error)return toast(error.message,true);await loadTopicDetails();render();toast('Lesson created with the 60-minute Learnify lesson structure.')};
+ const af=$('assessment-form');if(af)af.onsubmit=async e=>{e.preventDefault();const d=formData(af);const {error}=await db.from('curriculum_assessments').insert({topic_id:state.topicId,title:d.title.trim(),assessment_type:d.assessment_type,difficulty:d.difficulty,duration_minutes:Number(d.duration_minutes)||null,max_score:Number(d.max_score)||0,instructions:d.instructions.trim()||null,created_by:state.user.id});if(error)return toast(error.message,true);await loadTopicDetails();render();toast('Assessment created.')};
+ const qf=$('question-form');if(qf)qf.onsubmit=async e=>{e.preventDefault();const d=formData(qf);const type=d.question_type;const opts=splitLines(d.options).map(x=>({label:x}));let correct;try{correct=JSON.parse(d.correct_answer)}catch{correct=d.correct_answer}const {error}=await db.from('curriculum_questions').insert({assessment_id:state.assessmentId,question_no:Number(d.question_no),question_type:type,prompt:{text:d.prompt.trim()},options:opts,correct_answer:{value:correct},explanation:d.explanation.trim()||null,marks:Number(d.marks)||1,sequence_no:Number(d.question_no)});if(error)return toast(error.message,true);await loadQuestions();render();toast('Question added; answer key remains staff-only.')};
+ const docf=$('upload-form');if(docf)docf.onsubmit=async e=>{e.preventDefault();const d=new FormData(docf);const file=d.get('file');if(!file||!file.size)return toast('Choose a file to upload.',true);if(file.size>20*1024*1024)return toast('File must be smaller than 20 MB.',true);const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=state.curriculumId+'/'+(state.topicId||'general')+'/'+crypto.randomUUID()+'-'+safeName;const {error:upError}=await db.storage.from('learnify-curriculum').upload(path,file,{contentType:file.type,upsert:false});if(upError)return toast(upError.message,true);const {error}=await db.from('curriculum_documents').insert({curriculum_id:state.curriculumId,unit_id:state.unitId||null,topic_id:state.topicId||null,title:d.get('title').trim(),document_type:d.get('document_type'),source_type:'uploaded',storage_bucket:'learnify-curriculum',storage_path:path,mime_type:file.type,file_size_bytes:file.size,status:d.get('status'),visible_to_learners:d.get('visible_to_learners')==='true',uploaded_by:state.user.id});if(error){await db.storage.from('learnify-curriculum').remove([path]);return toast(error.message,true)}await loadCurriculumDetails();render();toast('Resource uploaded and recorded.')};
+ const cs=$('curriculum-status');if(cs)cs.onchange=async()=>{const {error}=await db.from('curricula').update({status:cs.value,updated_at:new Date().toISOString()}).eq('id',state.curriculumId);if(error)return toast(error.message,true);await loadBase();render();toast('Curriculum status updated.')};
+ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{const [action,id]=b.dataset.action.split(':');let table=action==='publish-doc'?'curriculum_documents':action==='publish-lesson'?'curriculum_lessons':'curriculum_assessments';const {error}=await db.from(table).update({status:'published',updated_at:new Date().toISOString()}).eq('id',id);if(error)return toast(error.message,true);if(table==='curriculum_documents')await loadCurriculumDetails();else await loadTopicDetails();render();toast('Item published.')});
+ document.querySelectorAll('[data-doc-open]').forEach(b=>b.onclick=async()=>{const doc=state.documents.find(x=>x.id===b.dataset.docOpen);if(!doc)return;const {data,error}=await db.storage.from(doc.storage_bucket).createSignedUrl(doc.storage_path,1800);if(error)return toast(error.message,true);window.open(data.signedUrl,'_blank','noopener');});
+ document.querySelectorAll('[data-generate-pdf]').forEach(b=>b.onclick=async()=>generateLessonPdf(b.dataset.generatePdf));
+}
+async function generateLessonPdf(id){
+ const lesson=state.lessons.find(x=>x.id===id);const topic=state.topics.find(x=>x.id===state.topicId);const unit=state.units.find(x=>x.id===state.unitId);const curriculum=state.curricula.find(x=>x.id===state.curriculumId);
+ if(!window.jspdf||!lesson)return toast('PDF generator is unavailable. Refresh and try again.',true);
+ try{
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});let y=20;
+  const write=(text,size=10,bold=false)=>{pdf.setFont('helvetica',bold?'bold':'normal');pdf.setFontSize(size);const lines=pdf.splitTextToSize(String(text||''),178);if(y+lines.length*5>278){pdf.addPage();y=18}pdf.text(lines,16,y);y+=lines.length*5+3};
+  write('LEARNIFY · LESSON PLAN',10,true);write(lesson.title,19,true);write(curriculum.title+' | '+curriculum.board,11,true);write('Unit: '+unit.title+' | Grade: '+unit.grade_level+' | Subject: '+(state.subjects.find(s=>s.id===unit.subject_id)?.name||unit.subject_id),10);write('Topic: '+topic.title,11,true);write('Duration: '+lesson.lesson_duration_minutes+' minutes | Type: '+lesson.lesson_type,10);write('Teaching approach',12,true);write(lesson.teaching_approach,10);write('Learning objectives',12,true);(lesson.learning_objectives||topic.learning_objectives||[]).forEach(x=>write('• '+x,10));write('Lesson structure',12,true);(lesson.lesson_segments||[]).forEach(seg=>write(seg.phase+' ('+seg.minutes+' min): '+seg.description,10));if(lesson.materials?.length){write('Materials',12,true);lesson.materials.forEach(x=>write('• '+x,10))}if(lesson.teacher_notes){write('Teacher notes',12,true);write(lesson.teacher_notes,10)}if(lesson.student_summary){write('Student summary',12,true);write(lesson.student_summary,10)}write('Learnify | Concept-based, interactive and application-oriented learning',8);
+  const blob=pdf.output('blob');const path=state.curriculumId+'/'+state.topicId+'/generated-'+crypto.randomUUID()+'.pdf';const {error:upError}=await db.storage.from('learnify-curriculum').upload(path,blob,{contentType:'application/pdf',upsert:false});if(upError)throw upError;
+  const {error}=await db.from('curriculum_documents').insert({curriculum_id:state.curriculumId,unit_id:state.unitId,topic_id:state.topicId,title:lesson.title+' - Lesson Plan',document_type:'lesson_plan',source_type:'generated',storage_bucket:'learnify-curriculum',storage_path:path,mime_type:'application/pdf',file_size_bytes:blob.size,generated_payload:{lesson_id:lesson.id,lesson_title:lesson.title,lesson_duration_minutes:lesson.lesson_duration_minutes},status:'draft',visible_to_learners:false,uploaded_by:state.user.id});
+  if(error){await db.storage.from('learnify-curriculum').remove([path]);throw error}
+  await loadCurriculumDetails();render();toast('Lesson-plan PDF generated and saved to Curriculum Studio.');
+ }catch(e){toast(e.message||'Unable to generate PDF.',true)}
+}
+$('signout').onclick=async()=>{await db.auth.signOut();location.href='portal.html'};
+async function boot(){try{if(!await requireSession())return;await loadBase();render()}catch(e){alertBox(e.message||'Unable to initialise Curriculum Studio. Check your account permissions.');}}
+boot();
+</script>
+</body>
+</html>
