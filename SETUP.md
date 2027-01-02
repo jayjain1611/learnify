@@ -72,6 +72,30 @@ Do not expose a service-role key or use a browser-side role selector to create a
 - Add automated booking conflict checks, email reminders and timezone validation before relying on bookings operationally.
 - Perform a full browser/device QA and verify the production domain and TLS after Hostinger hosting is configured.
 
+## Curriculum Studio (new)
+
+Open the portal as an Admin or Manager and select **Curriculum Studio**, or visit:
+
+- `https://jayjain1611.github.io/learnify/curriculum-studio.html`
+- `https://learnifyme.com/curriculum-studio.html` after the custom domain is configured.
+
+The Studio is database-driven. It supports curriculum records, board/framework metadata, programme type, grade levels, units, subjects, topics, learning objectives, prerequisite vocabulary, lesson plans, mapped standards, assessments and a staff-only question bank. The persisted default academic policy is:
+
+- Programme types: school curriculum and enrichment.
+- Standard lesson duration: 60 minutes.
+- Teaching approach: concept-based, interactive and application-oriented.
+- High-school pathway mode: both pathways.
+
+Managers and administrators can create and publish curricula, units, topics, lessons and assessments. Student/parent accounts only receive published curriculum content. Question records and their correct answers are restricted to tutors and management; learner-facing assessment delivery and automated marking are a later workflow and are not yet enabled.
+
+**PDF and resources:** The private `learnify-curriculum` Storage bucket accepts PDF, PNG and JPEG files up to 20 MB. Managers and administrators can upload resources or generate a PDF lesson plan from a saved lesson. Generated PDFs are uploaded and recorded in `curriculum_documents`; learner/parent downloads are enabled only when both the document and its parent curriculum are published and the document is marked visible to learners. Files are served using time-limited signed URLs, not public bucket URLs.
+
+**Database tables added:** `curriculum_policy_settings`, `curricula`, `curriculum_standards`, `curriculum_units`, `curriculum_topics`, `curriculum_topic_standards`, `curriculum_lessons`, `curriculum_assessments`, `curriculum_questions`, and `curriculum_documents`. The Supabase Data API automatically exposes these database-backed endpoints subject to authenticated grants and Row Level Security. Current Supabase REST API guidance: https://supabase.com/docs/guides/api. Private Storage access uses RLS and signed URLs: https://supabase.com/docs/guides/storage/security/access-control.
+
+## Family accounts (multi-child)
+
+One Parent login can be linked to multiple Student accounts through **Admin/Manager → Family links**. The parent portal now has an **All children / individual child** selector and filters bookings, assignments, visible lesson notes, invoices and feedback by the selected student. Class requests display the linked learner's name. The current data model expects each child to have a separate Student authentication account; a no-login child profile managed entirely by a parent has not yet been built. Use separate test accounts and link them through Family links before testing the parent dashboard.
+
 ## Data and access
 
 All application tables in the exposed `public` schema have Row Level Security enabled. The database policies scope profiles, bookings, assignments, attendance, notes, feedback, enquiries and invoices by account role and student/parent/tutor relationships. The administrator Edge Function verifies the caller's signed-in identity and Admin role before using its server-side privileged key.
