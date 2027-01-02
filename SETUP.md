@@ -82,15 +82,22 @@ Open the portal as an Admin or Manager and select **Curriculum Studio**, or visi
 The Studio is database-driven. It supports curriculum records, board/framework metadata, programme type, grade levels, units, subjects, topics, learning objectives, prerequisite vocabulary, lesson plans, mapped standards, assessments and a staff-only question bank. The persisted default academic policy is:
 
 - Programme types: school curriculum and enrichment.
-- Standard lesson duration: 60 minutes.
+- Standard lesson duration: 60 minutes; deep mastery and flexible topic pacing.
 - Teaching approach: concept-based, interactive and application-oriented.
+- Homework after every class, adaptive time, mixed task types and three difficulty levels.
+- Worked solutions released to students/parents after a submission is recorded.
+- Lesson checks, topic tests and unit tests; aligned-plus standards coverage; detailed tutor guides.
 - High-school pathway mode: both pathways.
 
-Managers and administrators can create and publish curricula, units, topics, lessons and assessments. Student/parent accounts only receive published curriculum content. Question records and their correct answers are restricted to tutors and management; learner-facing assessment delivery and automated marking are a later workflow and are not yet enabled.
+Managers and administrators can create and publish curricula, units, topics, lessons and assessments. Student/parent accounts only receive published curriculum content. Question records and their correct answers are restricted to tutors and management; learner-facing assessment delivery and automated marking are a later workflow and are not yet enabled. Homework sets are created automatically for each new lesson. A homework set cannot be published until it contains all three difficulty bands, the four mixed task types and a worked solution for every item; a lesson that requires homework cannot be published until its homework set is published.
 
 **PDF and resources:** The private `learnify-curriculum` Storage bucket accepts PDF, PNG and JPEG files up to 20 MB. Managers and administrators can upload resources or generate a PDF lesson plan from a saved lesson. Generated PDFs are uploaded and recorded in `curriculum_documents`; learner/parent downloads are enabled only when both the document and its parent curriculum are published and the document is marked visible to learners. Files are served using time-limited signed URLs, not public bucket URLs.
 
-**Database tables added:** `curriculum_policy_settings`, `curricula`, `curriculum_standards`, `curriculum_units`, `curriculum_topics`, `curriculum_topic_standards`, `curriculum_lessons`, `curriculum_assessments`, `curriculum_questions`, and `curriculum_documents`. The Supabase Data API automatically exposes these database-backed endpoints subject to authenticated grants and Row Level Security. Current Supabase REST API guidance: https://supabase.com/docs/guides/api. Private Storage access uses RLS and signed URLs: https://supabase.com/docs/guides/storage/security/access-control.
+**Database tables added:** `curriculum_policy_settings`, `curricula`, `curriculum_standards`, `curriculum_units`, `curriculum_topics`, `curriculum_topic_standards`, `curriculum_lessons`, `curriculum_assessments`, `curriculum_questions`, `curriculum_documents`, `curriculum_homework_sets`, `curriculum_homework_items`, and `curriculum_homework_solutions`. `assignments` can link a published homework set and the selected difficulty band. The Supabase Data API automatically exposes these database-backed endpoints subject to authenticated grants and Row Level Security. Current Supabase REST API guidance: https://supabase.com/docs/guides/api. Private Storage access uses RLS and signed URLs: https://supabase.com/docs/guides/storage/security/access-control.
+
+**Academic policy and implementation documents:** See [ACADEMIC_POLICY.md](ACADEMIC_POLICY.md) for the formal Learnify policy and [CURRICULUM_IMPLEMENTATION_SPEC.md](CURRICULUM_IMPLEMENTATION_SPEC.md) for the database, workflow, security and QA specification.
+
+**Homework delivery:** Tutors/Admins/Managers can attach a published curriculum homework set to a student assignment and choose Foundation, Grade-level, Advanced or Mixed. Students and linked parents see the assigned questions; worked solutions are released by database policy only after a submission is recorded. Fully automatic assignment creation after class completion is not yet enabled because bookings still need a curriculum-lesson link.
 
 ### Starter curriculum already loaded
 
@@ -100,6 +107,7 @@ The production database now contains **Learnify Mathematics — Grade 6** (`US-C
 - 12 topics and 12 detailed 60-minute lesson plans.
 - 29 Grade 6 Common Core standards mapped to the relevant topics.
 - 5 practice assessments with 15 sample questions and staff-only answer keys.
+- 12 Draft homework sets (one per lesson), with 72 tasks across three difficulty levels and 72 separately stored worked solutions.
 
 The course outline follows the official Common Core Grade 6 overview and domain structure. It is a Learnify teaching plan organised around those standards, not an official Common Core publication. Review and add any state, district or school-specific requirements before changing the course to Published.
 
