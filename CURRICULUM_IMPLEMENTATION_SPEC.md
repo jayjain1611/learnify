@@ -73,7 +73,7 @@ The expected time is recorded per lesson/homework set. It is not a global fixed 
 ### 4.3 Publication controls
 
 Database triggers enforce the core homework quality gate:
-- A homework set cannot be published without at least one task in each of the three difficulty bands.
+- A homework set cannot be published without an adaptive expected completion time and at least one task in each of the three difficulty bands.
 - A mixed set must contain all four task types.
 - Every task must have a worked solution.
 - A lesson that requires homework cannot be published unless its homework set is published and all three bands are present.
@@ -155,6 +155,7 @@ The Grade 6 outline uses the US Common Core framework as a starter and must be r
 
 - Complete automated homework assignment from a lesson-linked completed booking.
 - Add lesson-to-booking mapping and robust rescheduling / class-completion handling.
+- Author lesson-level understanding checks and unit-level tests in addition to the current topic practice assessments.
 - Build an interactive learner assessment runner and marking/reporting workflows.
 - Add homework response models for multi-question tasks (current submission editor uses a general text response).
 - Add true curriculum revision/version workflow and approval audit trail.
