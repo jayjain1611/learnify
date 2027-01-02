@@ -16,6 +16,18 @@
     async updateCurriculum(id,payload) {
       return unwrap(await client().from("curriculum_versions").update(payload).eq("id",id).select().single());
     },
+    async publishCurriculum(id) {
+      const units=unwrap(await client().from("units").select("id").eq("curriculum_version_id",id));
+      const unitIds=units.map(u=>u.id);
+      const curriculum=unwrap(await client().from("curriculum_versions").update({status:"published",published_at:new Date().toISOString()}).eq("id",id).select().single());
+      if(unitIds.length) {
+        const {error:unitError}=await client().from("units").update({status:"published"}).in("id",unitIds);
+        if(unitError) throw unitError;
+        const {error:lessonError}=await client().from("lessons").update({status:"published"}).in("unit_id",unitIds);
+        if(lessonError) throw lessonError;
+      }
+      return curriculum;
+    },
     async listUnits(curriculumId) {
       return unwrap(await client().from("units").select("*,lessons(id,lesson_number,title,duration_minutes,difficulty,status,sort_order)").eq("curriculum_version_id",curriculumId).order("sort_order"));
     },
