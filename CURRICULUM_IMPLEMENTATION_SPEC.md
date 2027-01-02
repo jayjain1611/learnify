@@ -86,7 +86,9 @@ The Tutor/Admin/Manager assignment form supports selecting a published curriculu
 
 The Student/Parent assignment view displays the learner-facing tasks for the assigned band. Homework solutions are available to tutors/management for preparation and marking. A student or linked parent can read worked solutions only after a submission record exists for that student's assignment.
 
-**Remaining automation:** the booking record is not yet linked to a curriculum lesson. As a result, tutors currently select a published homework set when creating an assignment; fully automatic assignment creation immediately after a class is completed requires adding a lesson link to bookings and a class-completion workflow. This must be completed and tested before Learnify claims fully automatic after-class homework delivery.
+**Class-to-lesson and notes release:** `class_bookings.curriculum_lesson_id` links a scheduled class to its curriculum lesson. Admin/Manager selects the lesson when confirming/assigning a booking. Tutor class completion changes the booking status to `completed`. RLS then releases learner-visible lesson notes (`lesson_notes`), the published lesson record and lesson-linked files only to the assigned student and linked parent for that booking. Lesson-specific curriculum documents must have `lesson_id` set; their Storage objects use the same completion check. Published unit/topic outline data can remain visible before class, but detailed lesson content remains locked. General resources with no `lesson_id` follow the normal curriculum publication rules.
+
+**Remaining automation:** tutors still select a published homework set when creating a student assignment. Fully automatic homework assignment immediately after class completion needs the booking-to-homework assignment workflow, band selection rules and end-to-end validation.
 
 ## 5. Assessment implementation
 
@@ -149,6 +151,7 @@ The Grade 6 outline uses the US Common Core framework as a starter and must be r
 - Test that a student cannot see a solution before submission and can see it after a submission is recorded.
 - Test that publishing fails for incomplete homework sets and for lessons without published homework.
 - Test that a Draft curriculum remains invisible to learner accounts.
+- Test that published lesson notes, lesson rows, PDFs and Storage files remain hidden before a linked booking is completed and become visible only to the assigned student and linked parent after completion.
 - Validate generated PDFs and uploaded files using private Storage and signed URLs.
 
 ## 10. Outstanding work before full launch
@@ -157,6 +160,7 @@ The Grade 6 outline uses the US Common Core framework as a starter and must be r
 - Add lesson-to-booking mapping and robust rescheduling / class-completion handling.
 - Author lesson-level understanding checks and unit-level tests in addition to the current topic practice assessments.
 - Build an interactive learner assessment runner and marking/reporting workflows.
+- Add and test learner-facing course-outline navigation (published unit/topic outline before class; detailed lesson notes/resources after completion).
 - Add homework response models for multi-question tasks (current submission editor uses a general text response).
 - Add true curriculum revision/version workflow and approval audit trail.
 - Add end-to-end browser tests with separate parent, learner and tutor accounts.
