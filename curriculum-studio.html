@@ -73,7 +73,7 @@ const db=createClient('https://zfdlexobfbysavvbkntm.supabase.co','sb_publishable
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const splitLines=v=>String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-const state={user:null,profile:null,policy:null,curricula:[],subjects:[],units:[],topics:[],lessons:[],assessments:[],questions:[],documents:[],standards:[],topicStandards:[],curriculumId:null,unitId:null,topicId:null,assessmentId:null};
+const state={user:null,profile:null,policy:null,curricula:[],subjects:[],units:[],topics:[],lessons:[],assessments:[],questions:[],documents:[],standards:[],topicStandards:[],homeworkSets:[],homeworkItems:[],homeworkSolutions:[],homeworkSetId:null,curriculumId:null,unitId:null,topicId:null,assessmentId:null};
 const lessonSegments=[
  {phase:'Warm-up and retrieval',minutes:5,description:'Connect the lesson to prior learning and surface misconceptions.'},
  {phase:'Concept introduction',minutes:10,description:'Model the key idea with clear examples and visual representations.'},
@@ -127,7 +127,7 @@ async function loadUnitDetails(){
  if(state.topics.length){state.topicId=state.topics[0].id;await loadTopicDetails()}
 }
 async function loadTopicDetails(){
- state.lessons=[];state.assessments=[];state.questions=[];state.topicStandards=[];state.assessmentId=null;
+ state.lessons=[];state.assessments=[];state.questions=[];state.topicStandards=[];state.homeworkSets=[];state.homeworkItems=[];state.homeworkSolutions=[];state.homeworkSetId=null;state.assessmentId=null;
  if(!state.topicId)return;
  const [l,a]=await Promise.all([
   db.from('curriculum_lessons').select('*').eq('topic_id',state.topicId).order('created_at',{ascending:false}),
@@ -136,6 +136,19 @@ async function loadTopicDetails(){
  const links=await db.from('curriculum_topic_standards').select('standard_id').eq('topic_id',state.topicId);
  if(l.error)throw l.error;if(a.error)throw a.error;if(links.error)throw links.error;
  state.lessons=l.data||[];state.assessments=a.data||[];const mapped=(links.data||[]).map(x=>x.standard_id);state.topicStandards=state.standards.filter(x=>mapped.includes(x.id));
+ const lessonIds=state.lessons.map(x=>x.id);
+ if(lessonIds.length){
+  const h=await db.from('curriculum_homework_sets').select('*').in('lesson_id',lessonIds);
+  if(h.error)throw h.error;state.homeworkSets=h.data||[];
+  if(!state.homeworkSets.some(x=>x.id===state.homeworkSetId))state.homeworkSetId=state.homeworkSets[0]?.id||null;
+  const setIds=state.homeworkSets.map(x=>x.id);
+  if(setIds.length){
+   const hi=await db.from('curriculum_homework_items').select('*').in('homework_set_id',setIds).order('sequence_no');
+   if(hi.error)throw hi.error;state.homeworkItems=hi.data||[];
+   const itemIds=state.homeworkItems.map(x=>x.id);
+   if(itemIds.length){const hs=await db.from('curriculum_homework_solutions').select('*').in('item_id',itemIds);if(hs.error)throw hs.error;state.homeworkSolutions=hs.data||[]}
+  }
+ }
  if(state.assessments.length){state.assessmentId=state.assessments[0].id;await loadQuestions()}
 }
 async function loadQuestions(){
