@@ -5,7 +5,7 @@ This implementation adds the first database-backed Curriculum Studio to the exis
 ## What is included
 
 - Supabase PostgreSQL schema for curriculum versions, standards, units, objectives, lessons, questions, assessments, documents, enrollments and student progress.
-- Row Level Security (RLS) policies and a private Storage bucket.
+- Row Level Security (RLS) policies, a private Storage bucket and separate teacher-only answer-key storage.
 - Grade 1 Common Core Mathematics standards seed data.
 - Admin sign-in and Curriculum Studio UI.
 - Admin creation of curriculum versions, units and lessons; curriculum publishing cascades to its units and lessons.
@@ -23,6 +23,7 @@ The existing site remains HTML/CSS/JavaScript and can continue to be previewed w
 2. In Supabase **SQL Editor**, run migrations in filename order:
    - `supabase/migrations/202701020001_curriculum_schema.sql`
    - `supabase/migrations/202701020002_lesson_standards.sql`
+   - `supabase/migrations/202701020003_protect_answer_keys.sql`
 3. In **Authentication → Users**, create your administrator account.
 4. In SQL Editor, grant that user the admin role (replace the UUID with the user's Auth ID):
 
